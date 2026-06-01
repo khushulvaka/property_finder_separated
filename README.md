@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Smart Property Finder
 
 A modern real-estate property management platform with a clean **backend / frontend separation**.
@@ -84,3 +85,6 @@ Django is already configured to pick templates and static files from those locat
 - **Frontend:** HTML, CSS, Bootstrap 5, JavaScript
 - **Database:** SQLite (default, swap to MySQL/Postgres in production)
 - **Version Control:** Git
+=======
+# property_finder_separated
+>>>>>>> d27bec3549827a5f5f31a35bc731a7c5dc2b6a27
