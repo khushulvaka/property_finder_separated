@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}Floor Plans - Smart Property Finder{% endblock %}
+{% block content %}
+<section class="container py-5">
+  <h1 class="mb-4">Floor Plans</h1>
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="list-group">
+        {% for plan in floor_plans %}
+          <a href="{% url 'floor_plan_detail' plan.slug %}" class="list-group-item list-group-item-action {% if plan.slug == active_plan.slug %}active{% endif %}">
+            {{ plan.label }}
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h2>{{ active_plan.title }}</h2>
+          <p class="text-muted">{{ active_plan.kicker }}</p>
+          <p>{{ active_plan.summary }}</p>
+          <ul class="list-unstyled">
+            {% for stat in active_plan.stats %}
+              <li>• {{ stat }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <p class="section-kicker">Immersive preview</p>
+        <h1 class="display-6">3D floor plan showcase</h1>
+      </div>
+      <span class="text-muted">Swipe through the top layout experiences</span>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <article class="plan-card shadow-sm">
+          <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=80" alt="Master plan 3D" class="plan-thumb">
+          <div class="plan-body">
+            <h3>Master Plan 3D</h3>
+            <p>A bold showcase of large-scale site planning with landscape, circulation, and amenity zones.</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-md-4">
+        <article class="plan-card shadow-sm">
+          <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1200&q=80" alt="Open balcony floor plan" class="plan-thumb">
+          <div class="plan-body">
+            <h3>Open Balcony Plan</h3>
+            <p>View an apartment plan with generous balconies and contemporary living spaces.</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-md-4">
+        <article class="plan-card shadow-sm">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" alt="Family plan 3D" class="plan-thumb">
+          <div class="plan-body">
+            <h3>Family Home Layout</h3>
+            <p>See a family-centric plan with private bedrooms, open kitchen, and living amenities.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</section>
+{% endblock %}

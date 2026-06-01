@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}{{ property.title }} - Smart Property Finder{% endblock %}
+{% block content %}
+<section class="container py-5">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card mb-4 shadow-sm">
+        <img src="{{ property.default_image_url }}" class="card-img-top" alt="{{ property.title }}">
+        <div class="card-body">
+          <h1 class="h3">{{ property.title }}</h1>
+          <p class="text-muted mb-1">{{ property.location }}</p>
+          <p class="mb-3">{{ property.property_type|title }} · {{ property.listing_type|title }} · {{ property.status|title }}</p>
+          <p class="h4 mb-3">${{ property.price }}</p>
+          <p>{{ property.description }}</p>
+          <p><strong>Bedrooms:</strong> {{ property.bedrooms }} · <strong>Bathrooms:</strong> {{ property.bathrooms }} · <strong>Area:</strong> {{ property.area_sqft }} sqft</p>
+          {% if property.amenity_list %}
+            <p><strong>Amenities:</strong> {{ property.amenity_list|join:", " }}</p>
+          {% endif %}
+          <a href="{% url 'wishlist_toggle' property.pk %}" class="btn btn-outline-light me-2">Toggle Wishlist</a>
+        </div>
+      </div>
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h2 class="h5 mb-3">Contact Agent</h2>
+          <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn btn-gold">Send Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="p-4 bg-dark text-white rounded-4">
+        <h3 class="h5">Seller Info</h3>
+        <p class="mb-1">{{ seller_phone }}</p>
+        <p>{{ seller_address }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Wishlist - Smart Property Finder{% endblock %}
+{% block content %}
+<section class="container py-5">
+  <h1 class="mb-4">Wishlist</h1>
+  {% if items %}
+    <div class="row g-4">
+      {% for item in items %}
+        <div class="col-md-6 col-lg-4">
+          <div class="card shadow-sm">
+            <img src="{{ item.property.default_image_url }}" class="card-img-top" alt="{{ item.property.title }}">
+            <div class="card-body">
+              <h5>{{ item.property.title }}</h5>
+              <p class="text-muted">{{ item.property.location }}</p>
+              <a href="{% url 'property_detail' item.property.pk %}" class="btn btn-gold btn-sm">View</a>
+              <a href="{% url 'wishlist_toggle' item.property.pk %}" class="btn btn-outline-light btn-sm">Remove</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-secondary">You haven’t saved any properties yet.</div>
+  {% endif %}
+</section>
+{% endblock %}

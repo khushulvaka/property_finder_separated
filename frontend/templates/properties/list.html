@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block title %}Properties - Smart Property Finder{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-panel">
+    <span class="eyebrow">Smart Property Finder</span>
+    <h1>Discover premium homes, trusted agents, and effortless property search.</h1>
+    <p class="hero-copy">Explore a hand-selected collection of luxury villas, apartments, and commercial spaces, all with easy contact, saved favorites, and instant access to authenticated listings.</p>
+    <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+      <a class="btn btn-gold" href="{% url 'property_list' %}#properties">Browse listings</a>
+      <a class="btn btn-luxury-light" href="{% url 'property_create' %}">List your property</a>
+    </div>
+    <div class="stat-strip mt-5">
+      <div class="stat-card">
+        <strong>3</strong>
+        <span>Ready-to-view demo listings</span>
+      </div>
+      <div class="stat-card">
+        <strong>24/7</strong>
+        <span>Agent support and inquiries</span>
+      </div>
+      <div class="stat-card">
+        <strong>5+</strong>
+        <span>Property categories</span>
+      </div>
+      <div class="stat-card">
+        <strong>Fast</strong>
+        <span>Responsive browsing experience</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <p class="section-kicker">3D floor plans</p>
+      <h1 class="display-6">See layouts in immersive detail</h1>
+    </div>
+    <a class="btn btn-outline-light" href="{% url 'floor_plans' %}">Explore floor plans</a>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <article class="plan-card shadow-sm">
+        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1200&q=80" class="plan-thumb" alt="3D apartment floor plan">
+        <div class="plan-body">
+          <h3>Apartment layout</h3>
+          <p>Visualize modern apartment flow with open living and balcony connections.</p>
+        </div>
+      </article>
+    </div>
+    <div class="col-md-4">
+      <article class="plan-card shadow-sm">
+        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" class="plan-thumb" alt="3D villa floor plan">
+        <div class="plan-body">
+          <h3>Villa model</h3>
+          <p>Preview a spacious villa plan with private gardens, lounge areas, and elegant circulation.</p>
+        </div>
+      </article>
+    </div>
+    <div class="col-md-4">
+      <article class="plan-card shadow-sm">
+        <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=80" class="plan-thumb" alt="3D commercial floor plan">
+        <div class="plan-body">
+          <h3>Commercial layout</h3>
+          <p>Explore a professional floor plan designed for flexible office and retail spaces.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5" id="properties">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <p class="section-kicker">Explore homes</p>
+      <h1 class="display-6">Curated properties</h1>
+    </div>
+    <a class="btn btn-outline-light" href="{% url 'property_create' %}">List Property</a>
+  </div>
+  {% if properties %}
+    <div class="row g-4">
+      {% for property in properties %}
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm">
+            <img src="{{ property.default_image_url }}" class="card-img-top" alt="{{ property.title }}">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">{{ property.title }}</h5>
+              <p class="card-text text-muted mb-1">{{ property.location }}</p>
+              <p class="card-text mb-1">{{ property.property_type|title }} · {{ property.listing_type|title }}</p>
+              <p class="card-text mb-3"><strong>${{ property.price }}</strong></p>
+              <a href="{{ property.get_absolute_url }}" class="btn btn-gold mt-auto">View details</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="mt-4">
+      {% if page_obj.has_previous %}
+        <a class="btn btn-outline-light" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+      {% endif %}
+      {% if page_obj.has_next %}
+        <a class="btn btn-outline-light" href="?page={{ page_obj.next_page_number }}">Next</a>
+      {% endif %}
+    </div>
+  {% else %}
+    <div class="alert alert-secondary">No properties have been listed yet.</div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}My Properties - Smart Property Finder{% endblock %}
+{% block content %}
+<section class="container py-5">
+  <h1 class="mb-4">My Properties</h1>
+  {% if properties %}
+    <div class="row g-4">
+      {% for property in properties %}
+        <div class="col-md-6">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h5>{{ property.title }}</h5>
+              <p class="text-muted">{{ property.location }} · {{ property.property_type|title }}</p>
+              <a href="{% url 'property_detail' property.pk %}" class="btn btn-gold btn-sm">View</a>
+              <a href="{% url 'property_update' property.pk %}" class="btn btn-outline-light btn-sm">Edit</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-secondary">You don’t have any properties yet.</div>
+  {% endif %}
+</section>
+{% endblock %}
