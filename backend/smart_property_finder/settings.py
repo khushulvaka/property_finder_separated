@@ -6,7 +6,8 @@ SECRET_KEY = 'django-insecure-+-0x(&^w@u!f3l7!v6s3$e+4l^z#g0v5f^w9n!w3p#u2!@0o5)
 
 DEBUG = True
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+ALLOWED_HOSTS = ['property-finder-separated.onrender.com', '.onrender.com', 'localhost', '127.0.0.1']
+
 
 INSTALLED_APPS = [
     'django.contrib.admin',
